@@ -2,6 +2,8 @@ import React from "react";
 import { getBlogs } from "../services/blogs";
 import Link from "next/link";
 
+export const instant = false;
+
 const Blogs = async ({
   searchParams,
 }: {
