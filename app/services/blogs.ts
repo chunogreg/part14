@@ -1,51 +1,58 @@
-const blogs = [
-  {
-    id: 2,
-    title: "Go To Statement Considered Harmful",
-    author: "Edsger W. Dijkstra",
-    url: "http://www.u.arizona.edu/~rubinson/copyright_violations/Go_To_Considered_Harmful.html",
-    likes: 14,
-  },
+// const blogs = [
+//   {
+//     id: 2,
+//     title: "Go To Statement Considered Harmful",
+//     author: "Edsger W. Dijkstra",
+//     url: "http://www.u.arizona.edu/~rubinson/copyright_violations/Go_To_Considered_Harmful.html",
+//     likes: 14,
+//   },
 
-  {
-    id: 3,
-    title: "The Best Way to Handle Negative Customer Feedback",
-    author: "Aja Frost",
-    url: "https://hubspot.com",
-    likes: 6,
-  },
-  {
-    id: 1,
-    title: "TDD harms architecture",
-    author: "Robert C. Martin",
-    url: "http://blog.cleancoder.com/uncle-bob/2017/03/03/TDD-Harms-Architecture…",
-    likes: 17,
-  },
-];
+//   {
+//     id: 3,
+//     title: "The Best Way to Handle Negative Customer Feedback",
+//     author: "Aja Frost",
+//     url: "https://hubspot.com",
+//     likes: 6,
+//   },
+//   {
+//     id: 1,
+//     title: "TDD harms architecture",
+//     author: "Robert C. Martin",
+//     url: "http://blog.cleancoder.com/uncle-bob/2017/03/03/TDD-Harms-Architecture…",
+//     likes: 17,
+//   },
+// ];
 
-let nextId = 4;
+// let nextId = 4;
+
+import { eq } from "drizzle-orm";
+import { db } from "@/db";
+import { blogs } from "@/db/schema";
+//import { blogs } from '../../db/schema'
 
 export const getBlogs = () => {
-  return blogs;
+  return db.query.blogs.findMany();
 };
 
-export const getBlogById = (id: number) => {
-  const blog = blogs.find((b) => b.id === id);
-  return blog;
+export const getBlogById = async (id: number) => {
+  return db.query.blogs.findFirst({ where: eq(blogs.id, id) });
 };
 
-export const like = (id: number) => {
-  const blog = blogs.find((b) => b.id === id);
+export const like = async (id: number) => {
+  const blog = await getBlogById(id);
   if (blog) {
-    blog.likes = blog.likes + 1;
+    await db
+      .update(blogs)
+      .set({ likes: (blog.likes ?? 0) + 1 })
+      .where(eq(blogs.id, id));
   }
 };
 
-export const addBlogs = (
+export const addBlogs = async (
   title: string,
   author: string,
   url: string,
   likes: number,
 ) => {
-  blogs.push({ id: nextId++, title, author, url, likes });
+  await db.insert(blogs).values({ title, author, url, likes });
 };
