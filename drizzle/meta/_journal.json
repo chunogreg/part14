@@ -15,6 +15,20 @@
       "when": 1796830096755,
       "tag": "0001_secret_wraith",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796886344886,
+      "tag": "0002_serious_spiral",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796890259472,
+      "tag": "0003_flippant_chimera",
+      "breakpoints": true
     }
   ]
 }

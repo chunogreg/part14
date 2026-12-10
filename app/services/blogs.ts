@@ -25,9 +25,10 @@
 
 // let nextId = 4;
 
-import { eq } from "drizzle-orm";
+import { eq, sql } from "drizzle-orm";
 import { db } from "@/db";
 import { blogs } from "@/db/schema";
+
 //import { blogs } from '../../db/schema'
 
 export const getBlogs = () => {
@@ -54,5 +55,7 @@ export const addBlogs = async (
   url: string,
   likes: number,
 ) => {
-  await db.insert(blogs).values({ title, author, url, likes });
+  const user = await db.query.users.findFirst({ orderBy: sql`RANDOM()` });
+  if (!user) throw new Error("Cannot add a blog without an existing user");
+  await db.insert(blogs).values({ title, author, url, likes, userId: user.id });
 };
