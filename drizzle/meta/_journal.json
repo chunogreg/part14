@@ -29,6 +29,13 @@
       "when": 1796890259472,
       "tag": "0003_flippant_chimera",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796918442587,
+      "tag": "0004_little_centennial",
+      "breakpoints": true
     }
   ]
 }

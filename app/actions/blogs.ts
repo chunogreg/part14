@@ -4,12 +4,57 @@ import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 
 import { addBlogs, like } from "../services/blogs";
+import { auth } from "@/auth";
 
-export const createBlog = async (formData: FormData) => {
+export type BlogState = {
+  errors?: {
+    title?: string;
+    author?: string;
+    url?: string;
+  };
+  values?: {
+    title?: string;
+    author?: string;
+    url?: string;
+  };
+};
+
+export const createBlog = async (
+  prevState: BlogState,
+  formData: FormData,
+): Promise<BlogState> => {
+  const session = await auth();
+  if (!session) {
+    redirect("/login");
+  }
+
   const title = formData.get("title") as string;
+
   const author = formData.get("author") as string;
+
   const url = formData.get("url") as string;
+
   const likes = Number(formData.get("likes"));
+
+  const errors = {
+    title: "",
+    author: "",
+    url: "",
+  };
+
+  if (!title || title.length < 5) {
+    errors.title = "Title must be atleast 5 characters";
+  }
+  if (!author || author.length < 5) {
+    errors.author = "Author field must be atleast 5 characters";
+  }
+  if (!url || url.length < 5) {
+    errors.url = "Url field must be atleast 5 characters";
+  }
+
+  if (Object.keys(errors).length > 0) {
+    return { errors, values: { title, author, url } };
+  }
 
   await addBlogs(title, author, url, likes);
   revalidatePath("/blogs");
