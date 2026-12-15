@@ -6,23 +6,28 @@ import { revalidatePath } from "next/cache";
 import { addBlogs, like } from "../services/blogs";
 import { auth } from "@/auth";
 
-export type BlogState = {
-  errors?: {
-    title?: string;
-    author?: string;
-    url?: string;
-  };
-  values?: {
-    title?: string;
-    author?: string;
-    url?: string;
-  };
-};
+// export type BlogState = {
+//   errors?: {
+//     title?: string;
+//     author?: string;
+//     url?: string;
+//   };
+//   values?: {
+//     title?: string;
+//     author?: string;
+//     url?: string;
+//   };
+// };
 
+//export const instant = true;
 export const createBlog = async (
-  prevState: BlogState,
+  prevState: {
+    error: string;
+    success?: boolean;
+    values?: { title?: string; author?: string; url?: string };
+  },
   formData: FormData,
-): Promise<BlogState> => {
+) => {
   const session = await auth();
   if (!session) {
     redirect("/login");
@@ -35,30 +40,47 @@ export const createBlog = async (
   const url = formData.get("url") as string;
 
   const likes = Number(formData.get("likes"));
+  const values = { title, author, url };
 
-  const errors = {
-    title: "",
-    author: "",
-    url: "",
-  };
+  // const errors = {
+  //   title: "",
+  //   author: "",
+  //   url: "",
+  // };
 
   if (!title || title.length < 5) {
-    errors.title = "Title must be atleast 5 characters";
+    return {
+      error: "Title must be atleast 5 characters",
+      success: false,
+      values,
+    };
+    //errors.title = "Title must be atleast 5 characters";
   }
   if (!author || author.length < 5) {
-    errors.author = "Author field must be atleast 5 characters";
+    return {
+      error: "Author must be atleast 5 characters",
+      success: false,
+      values,
+    };
+    //errors.author = "Author field must be atleast 5 characters";
   }
   if (!url || url.length < 5) {
-    errors.url = "Url field must be atleast 5 characters";
+    return {
+      error: "Url must be atleast 5 characters",
+      success: false,
+      values,
+    };
+    //errors.url = "Url field must be atleast 5 characters";
   }
 
-  if (Object.keys(errors).length > 0) {
-    return { errors, values: { title, author, url } };
-  }
+  // if (Object.keys(errors).length > 0) {
+  //   return { errors, values: { title, author, url } };
+  // }
 
   await addBlogs(title, author, url, likes);
   revalidatePath("/blogs");
-  redirect("/blogs");
+  // redirect("/blogs");
+  return { error: "", success: true };
 };
 
 export const likeABlog = async (formData: FormData) => {

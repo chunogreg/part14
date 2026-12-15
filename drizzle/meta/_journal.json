@@ -36,6 +36,13 @@
       "when": 1796918442587,
       "tag": "0004_little_centennial",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1797275554474,
+      "tag": "0005_crazy_daredevil",
+      "breakpoints": true
     }
   ]
 }
