@@ -6,20 +6,6 @@ import { revalidatePath } from "next/cache";
 import { addBlogs, like } from "../services/blogs";
 import { auth } from "@/auth";
 
-// export type BlogState = {
-//   errors?: {
-//     title?: string;
-//     author?: string;
-//     url?: string;
-//   };
-//   values?: {
-//     title?: string;
-//     author?: string;
-//     url?: string;
-//   };
-// };
-
-//export const instant = true;
 export const createBlog = async (
   prevState: {
     error: string;
@@ -41,12 +27,6 @@ export const createBlog = async (
 
   const likes = Number(formData.get("likes")) || 0;
   const values = { title, author, url, likes };
-
-  // const errors = {
-  //   title: "",
-  //   author: "",
-  //   url: "",
-  // };
 
   if (!title || title.length < 5) {
     return {
@@ -72,10 +52,6 @@ export const createBlog = async (
     };
     //errors.url = "Url field must be atleast 5 characters";
   }
-
-  // if (Object.keys(errors).length > 0) {
-  //   return { errors, values: { title, author, url } };
-  // }
 
   await addBlogs(title, author, url);
   revalidatePath("/blogs");
