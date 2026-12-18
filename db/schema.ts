@@ -20,7 +20,7 @@ export const users = pgTable("users", {
   token: text("token"),
 });
 
-export const readingList = pgTable("reaadingList", {
+export const readingList = pgTable("readingList", {
   id: serial("id").primaryKey(),
   userId: integer("user_id")
     .notNull()
@@ -37,4 +37,10 @@ export const usersRelations = relations(users, ({ many }) => ({
 
 export const blogsRelations = relations(blogs, ({ one }) => ({
   user: one(users, { fields: [blogs.id], references: [users.id] }),
+}));
+
+export const readingListRelations = relations(readingList, ({ one }) => ({
+  user: one(users, { fields: [readingList.userId], references: [users.id] }),
+
+  blog: one(blogs, { fields: [readingList.blogId], references: [blogs.id] }),
 }));

@@ -54,11 +54,11 @@ export const addBlogs = async (
   title: string,
   author: string,
   url: string,
-  likes: number,
+  // likes: number,
 ) => {
   // const user = await db.query.users.findFirst({ orderBy: sql`RANDOM()` });
   const user = await getCurrentUser();
 
   if (!user) throw new Error("User not logged in");
-  await db.insert(blogs).values({ title, author, url, likes, userId: user.id });
+  await db.insert(blogs).values({ title, author, url, userId: user.id });
 };

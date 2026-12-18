@@ -8,12 +8,12 @@ export default function NavBar() {
   return (
     <nav className="py-2 px-5.5 flex items-center justify-between gap-5 bg-gray-700 text-gray-100">
       <div>
-        <NavLink href="/"> Home </NavLink>{" "}
+        <NavLink href="/">home </NavLink>{" "}
       </div>
       <div className="flex items-center gap-4">
         {" "}
-        <NavLink href="/blogs"> Blogs </NavLink>
-        <NavLink href="/users"> Users </NavLink>
+        <NavLink href="/blogs"> blogs </NavLink>
+        <NavLink href="/users"> users </NavLink>
         <div className="ml-auto flex items-center gap-6 ">
           {session ? (
             <>
@@ -21,17 +21,18 @@ export default function NavBar() {
               {/* <em> {session.user?.name} logged In </em> */}
               <NavLink href="/me"> me </NavLink>
               <button
+                name="logout"
                 onClick={() => signOut()}
                 className="  hover:bg-gray-500 bg-amber-700  round-lg px-3 py-1 "
               >
                 {" "}
-                Logout{" "}
+                logout{" "}
               </button>
             </>
           ) : (
             <>
-              <NavLink href="/login"> Login </NavLink>
-              <NavLink href="/register"> Register </NavLink>
+              <NavLink href="/login"> login </NavLink>
+              <NavLink href="/register"> register </NavLink>
             </>
           )}
         </div>

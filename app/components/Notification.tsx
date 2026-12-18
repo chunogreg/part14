@@ -21,6 +21,7 @@ export default function Notification() {
 
   return (
     <div
+      data-testid="notification"
       className={`${type === "success" ? "bg-green-600" : "bg-red-600"} py-2.5 px-4 mb-4 rounded-lg text-white`}
     >
       {message}

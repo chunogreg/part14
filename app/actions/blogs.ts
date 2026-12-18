@@ -39,8 +39,8 @@ export const createBlog = async (
 
   const url = formData.get("url") as string;
 
-  const likes = Number(formData.get("likes"));
-  const values = { title, author, url };
+  const likes = Number(formData.get("likes")) || 0;
+  const values = { title, author, url, likes };
 
   // const errors = {
   //   title: "",
@@ -77,9 +77,8 @@ export const createBlog = async (
   //   return { errors, values: { title, author, url } };
   // }
 
-  await addBlogs(title, author, url, likes);
+  await addBlogs(title, author, url);
   revalidatePath("/blogs");
-  // redirect("/blogs");
   return { error: "", success: true };
 };
 

@@ -25,9 +25,9 @@ const NewBlog = () => {
   const router = useRouter();
 
   useEffect(() => {
-    if (state.success) {
-      showNotification("Blog created");
+    if (state?.success) {
       router.push("/blogs");
+      showNotification("Blog created");
     }
   }, [router, showNotification, state]);
 
@@ -35,14 +35,20 @@ const NewBlog = () => {
     <div className="flex flex-col items-center justify-center gap-4 mt-8 ">
       <h2 className="text-2xl font-bold text-center">Create a new blog</h2>
       <form action={formAction} className="w-full max-w-md">
+        {state.error && (
+          <p data-testid="error-message" style={{ color: "red" }}>
+            {state.error}
+          </p>
+        )}
         <BlogInput type="text" name="title" required label="Title" />
         <BlogInput type="text" name="author" required label="Author" />
-        <BlogInput type="text" name="url" required label="Url" />
+        <BlogInput type="text" name="url" required label="URL" />
         <div className="mt-3 flex items-center justify-center ">
           {" "}
           <button
             type="submit"
             className="font-bold border rounded bg-gray-700 text-white px-4 py-1"
+            data-testid="create-blog-button"
           >
             create
           </button>

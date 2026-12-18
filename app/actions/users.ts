@@ -31,11 +31,13 @@ export const registerUser = async (
 
   const passwordHash = await bcrypt.hash(password, 10);
 
-  const errors = {
-    username: "",
-    password: "",
-    confirmPassword: "",
-  };
+  // const errors = {
+  //   username: "",
+  //   password: "",
+  //   confirmPassword: "",
+  // };
+
+  const errors: UserState["errors"] = {};
 
   if (!username || username.length < 4) {
     errors.username = "Username must be atleast 4 characters";
